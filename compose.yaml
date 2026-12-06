@@ -1,0 +1,17 @@
+services:
+  private-posts:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_ORIGIN: "${PUBLIC_ORIGIN:?Set PUBLIC_ORIGIN in .env}"
+      POSTMARK_USERNAME: "${POSTMARK_USERNAME:?Set POSTMARK_USERNAME in .env}"
+      POSTMARK_PASSWORD: "${POSTMARK_PASSWORD:?Set POSTMARK_PASSWORD in .env}"
+      PORT: "5178"
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:5178:5178"
+    volumes:
+      - journal_data:/data
+
+volumes:
+  journal_data:

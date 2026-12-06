@@ -1,0 +1,65 @@
+:root { color-scheme: light; }
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  background: white;
+  color: #222;
+  font: 1rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.125rem; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.navigation, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.archive section { margin-top: 1.5rem; }
+.entry-list { padding-inline-start: 1.25rem; }
+.entry-list li + li { margin-top: .375rem; }
+time { font-size: .875rem; }
+
+form > label {
+  display: block;
+  margin: 1rem 0 .25rem;
+}
+
+input[type="text"], textarea, button {
+  padding: .375rem .5rem;
+  border: 1px solid #767676;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+input[type="text"], textarea { width: 100%; }
+textarea { resize: vertical; }
+
+@supports (field-sizing: content) {
+  textarea {
+    field-sizing: content;
+    min-height: 12rem;
+  }
+}
+
+button { cursor: pointer; }
+
+.actions { margin-top: 1rem; }
+.article-body pre { overflow-x: auto; }
